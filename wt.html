@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Find the numerology-style lucky number for your vehicle registration number in seconds.">
+    <title>Lucky Number Calculator</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%80%3C/text%3E%3C/svg%3E">
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+    <button id="themeToggle" class="theme-toggle" type="button" title="Toggle dark / light theme" aria-label="Toggle dark or light theme">
+        <span class="theme-icon" aria-hidden="true">🌙</span>
+    </button>
+
+    <div class="page-container">
+        <div class="container">
+            <h1 class="heading">🍀 Lucky Number Calculator</h1>
+            <p class="subheading">Enter the last 4 digits of your vehicle number to discover your lucky number.</p>
+
+            <div class="card-container">
+                <form id="luckyNumberForm" autocomplete="off">
+                    <label for="numberInput">Last 4 digits of your bike / vehicle number</label>
+                    <div class="input-row">
+                        <input
+                            type="text"
+                            id="numberInput"
+                            name="numberInput"
+                            inputmode="numeric"
+                            pattern="[0-9]*"
+                            maxlength="4"
+                            placeholder="e.g. 4521"
+                            aria-describedby="inputHint"
+                            autofocus>
+                        <button type="button" class="icon-btn" id="clearInputBtn" title="Clear input" aria-label="Clear input">✕</button>
+                    </div>
+                    <div class="input-hint" id="inputHint">
+                        <span id="charCount">0</span>/4 digits
+                    </div>
+
+                    <div class="button-row">
+                        <button type="submit" class="btn btn-primary" id="calculateBtn">✨ Calculate</button>
+                        <button type="button" class="btn btn-secondary" id="resetBtn">Reset</button>
+                    </div>
+                </form>
+
+                <div id="errorMessage" class="error-message" role="alert" aria-live="assertive"></div>
+
+                <div id="resultCard" class="result-card" aria-live="polite">
+                    <div class="result-number-wrap">
+                        <span class="result-label">Your Lucky Number</span>
+                        <span id="luckyNumberResult" class="result-number"></span>
+                    </div>
+                    <p id="luckyMeaning" class="lucky-meaning"></p>
+                    <div class="result-actions">
+                        <button type="button" class="btn btn-ghost" id="copyBtn">📋 Copy</button>
+                        <button type="button" class="btn btn-ghost" id="shareBtn">🔗 Share</button>
+                    </div>
+                </div>
+
+                <div class="history-section" id="historySection">
+                    <div class="history-header">
+                        <h3>Recent Searches</h3>
+                        <button type="button" class="link-btn" id="clearHistoryBtn">Clear all</button>
+                    </div>
+                    <ul id="historyList" class="history-list"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-cities">
+            <div class="footer-city">
+                <a href="https://tgtransport.net/TGCFSTONLINE/Reports/VehicleRegistrationSearch.aspx" target="_blank" rel="noopener noreferrer">Telangana_State(TS)</a>
+            </div>
+            <div class="footer-city">
+                <a href="https://www.aptransport.org/" target="_blank" rel="noopener noreferrer">Andhra_Pradesh(AP)</a>
+            </div>
+            <div class="footer-city">
+                <a href="https://www.drivespark.com/rto-vehicle-registration-details/tamil-nadu/" target="_blank" rel="noopener noreferrer">Tamil_Nadu(TN)</a>
+            </div>
+            <div class="footer-city">
+                <a href="https://transport.delhi.gov.in/" target="_blank" rel="noopener noreferrer">Delhi(DL)</a>
+            </div>
+        </div>
+        <div class="copyright">© 2026 Copyright Lucky_No</div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="cal.js"></script>
+</body>
+</html>
